@@ -1,0 +1,9 @@
+// Header scroll effect: add 'scrolled' class to header after scrolling 60px
+window.addEventListener('scroll', function() {
+  const header = document.querySelector('header');
+  if (window.scrollY > 60) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});

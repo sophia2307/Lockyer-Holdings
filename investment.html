@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investment Portfolio - Lockyer Holdings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Lockyer Holdings investment portfolio: property locations in the UK, US, and Europe." />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #investment-map { width: 100%; height: 500px; margin: 40px 0; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#how-we-operate">How We Operate</a></li>
+        <li><a href="investment.html">Investment</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle">Menu</button>
+    </nav>
+  </header>
+  <main>
+    <section id="investment">
+      <h2>Investment Portfolio Map</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;">
+        <div style="flex:1; min-width:340px; max-width:600px;">
+          <h3 style="text-align:center; color:#0A3D62;">Europe</h3>
+          <div id="investment-map-europe" style="width:100%;height:400px;background:#e3f6f5;border-radius:12px;"></div>
+        </div>
+        <div style="flex:1; min-width:340px; max-width:600px;">
+          <h3 style="text-align:center; color:#0A3D62;">Americas</h3>
+          <div id="investment-map-americas" style="width:100%;height:400px;background:#e3f6f5;border-radius:12px;"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Acquisition Timeline Subsection -->
+    <section id="acquisition-timeline" class="timeline-section">
+      <h2>Company Acquisition Timeline</h2>
+      <div class="timeline-fluid" style="position:relative;max-width:800px;margin:auto;padding-left:32px;">
+        <div style="position:absolute;left:16px;top:0;bottom:0;width:4px;background:#38ADA9;border-radius:2px;"></div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">1998–2005</div>
+          <div class="timeline-content">First property: distressed horder house, Boutwell Road, Andover, MA.</div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#38ADA9;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(56,173,169,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2001–2021</div>
+          <div class="timeline-content">Long-term rental villa, Crestax, Mallorca, Spain <br><span style="color:#38ADA9;">held as rental.</span></div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2005</div>
+          <div class="timeline-content">Bought 107 George Wright Road.</div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#38ADA9;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(56,173,169,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2009–2018</div>
+          <div class="timeline-content">Florida acquisition: 38830 Washington Loop Rd, Punta Gorda, FL<br><span style="color:#38ADA9;">renovated and held as rental.</span></div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2016–2021</div>
+          <div class="timeline-content">Lime Kiln property, CT: new home, stables, riding arena<br><span style="color:#38ADA9;">sold after completion.</span></div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#38ADA9;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(56,173,169,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2020–2021</div>
+          <div class="timeline-content">Crew house: 497 Ocean Ave, West Haven, CT 06516<br><span style="color:#38ADA9;">renovated residential property.</span></div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2020–2021</div>
+          <div class="timeline-content">Marina: Riverside Basin Marina, 45 Riverside Dr, Clinton, CT 06413<br><span style="color:#38ADA9;">Active marina with shop, slip rental & winter storage, cottage converted into short-term rental.</span></div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#38ADA9;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(56,173,169,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2021</div>
+          <div class="timeline-content">Acquired two-bedroom apartment, Carrera Alzina, Port de Pollença, Spain.</div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2019–2023</div>
+          <div class="timeline-content">Florida expansion:<br>
+            <ul style="margin:8px 0 0 16px;">
+              <li>1900 5th Court, Pompano Beach, FL <span style="color:#38ADA9;">(seawall renovation → sold 2021)</span></li>
+              <li>2800 NE 23rd Street, Pompano Beach, FL</li>
+              <li>3040 NE 21st Avenue, Lighthouse Point, FL <span style="color:#38ADA9;">(minor updates → sold peak 2023)</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#38ADA9;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(56,173,169,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2023</div>
+          <div class="timeline-content">European expansion:<br>
+            <ul style="margin:8px 0 0 16px;">
+              <li>Hamedown Farm, Whinwhistle Road, East Wellow, Romsey, SO51 6BH, England</li>
+              <li>Cedar Cottage, North Drive, Ossemsley, New Milton BH25 5TJ, England</li>
+              <li>Spanish villa, Costa dels Ginjols, 9, 07400 Alcudia, Spain</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-event" style="position:relative;margin-bottom:40px;">
+          <div style="position:absolute;left:-2px;top:8px;width:16px;height:16px;background:#0A3D62;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);"></div>
+          <div class="timeline-date" style="font-weight:bold;color:#0A3D62;">2024–2025</div>
+          <div class="timeline-content">Renovating acquisitions and preparing for next major project<br><span style="color:#38ADA9;">We are looking to source a long-term English Heritage investment.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+  <p>&copy; 2025 Lockyer Holdings. All rights reserved.</p>
+  </footer>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Europe map
+    var mapEurope = L.map('investment-map-europe').setView([51.0, -1.5], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(mapEurope);
+
+    // Americas map
+    var mapAmericas = L.map('investment-map-americas').setView([37.0, -80.0], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(mapAmericas);
+
+    // Custom red icon for sold properties
+    var redIcon = L.icon({
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png',
+      shadowSize: [41, 41]
+    });
+    // Custom green icon for Norris Castle
+    var greenIcon = L.icon({
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png',
+      shadowSize: [41, 41]
+    });
+
+    // Properties split by region
+    var propertiesEurope = [
+      {
+        name: "Pollenca Property",
+        address: "carrer de la cadernera 3 07470 pollenca, balearic isles, spain",
+        coords: [39.8922, 3.0167]
+      },
+      {
+        name: "Sa Pobla Property",
+        address: "carrer de l'alzina, 3 07420 sa pobla, balearic isles, spain",
+        coords: [39.7652, 3.0222],
+        sold: true
+      },
+      {
+        name: 'Norris Castle',
+        address: 'New Barn Road, East Cowes, Isle of Wight, PO32 6AZ, England',
+        coords: [50.7576, -1.2702],
+        green: true
+      },
+      {
+        name: 'Cedar Cottage',
+        address: 'North Drive, Ossemsley, New Milton BH25 5TJ, England',
+        coords: [50.7822, -1.6532]
+      },
+      {
+        name: 'Lime Kiln Farm',
+        address: 'Hoop Road, Penalt, Monmouth, NP25 4RY, Wales',
+        coords: [51.7832, -2.6992],
+        sold: true
+      },
+      {
+        name: 'Hamdown Farm',
+        address: 'Whinwhistle Road, East Wellow, Romsey, SO51 6BH, England',
+        coords: [50.9742, -1.5702]
+      },
+      {
+        name: 'Costa dels Ginjols',
+        address: 'Costa dels Ginjols, 9, 07400 Alcudia, Spain',
+        coords: [39.8531, 3.1216]
+      }
+    ];
+    var propertiesAmericas = [
+      {
+        name: '17 Boutwell Rd',
+        address: '17 Boutwell Rd, Andover, MA, United States',
+        coords: [42.6462, -71.1706],
+        sold: true
+      },
+      {
+        name: '38830 Washington Loop',
+        address: '38830 Washington Loop, Punta Gorda, FL, United States',
+        coords: [26.9907, -81.9632],
+        sold: true
+      },
+      {
+        name: 'Riverside Basin Marina',
+        address: '45 Riverside Dr, Clinton, CT 06413, United States',
+        coords: [41.2782, -72.5271]
+      },
+      {
+        name: '4030 NE 31st Ave',
+        address: '4030 NE 31st Ave, Lighthouse Point, FL 33064, United States',
+        coords: [26.2792, -80.0822],
+        sold: true
+      },
+      {
+        name: '107 George Wright Road',
+        address: '107 George Wright Rd, Woolwich, ME 04579',
+        coords: [43.9501, -69.7672],
+        sold: true
+      },
+      {
+        name: '497 Ocean Ave',
+        address: '497 Ocean Ave, West Haven, CT 06516',
+        coords: [41.2545, -72.9461]
+      },
+      {
+        name: '1900 5th Court',
+        address: '1900 5th Court, Pompano Beach, FL, United States',
+        coords: [26.2376, -80.1292],
+        sold: true
+      },
+      {
+        name: '2800 NE 23rd Street',
+        address: '2800 NE 23rd Street, Pompano Beach, FL, United States',
+        coords: [26.2632, -80.0892],
+        sold: true
+      }
+    ];
+
+    propertiesEurope.forEach(function(property) {
+      var markerOptions = {};
+      if (property.sold) markerOptions.icon = redIcon;
+      else if (property.green) markerOptions.icon = greenIcon;
+      L.marker(property.coords, markerOptions).addTo(mapEurope)
+        .bindPopup('<b>' + property.name + '</b><br>' + property.address);
+    });
+    propertiesAmericas.forEach(function(property) {
+      var markerOptions = {};
+      if (property.sold) markerOptions.icon = redIcon;
+      L.marker(property.coords, markerOptions).addTo(mapAmericas)
+        .bindPopup('<b>' + property.name + '</b><br>' + property.address);
+    });
+  </script>
+      {
+        name: 'Riverside Basin Marina',
+        address: '45 Riverside Dr, Clinton, CT 06413, United States',
+        coords: [41.2782, -72.5271]
+      },
+      {
+        name: '4030 NE 31st Ave',
+        address: '4030 NE 31st Ave, Lighthouse Point, FL 33064, United States',
+        coords: [26.2792, -80.0822],
+        sold: true
+      },
+      {
+        name: '107 George Wright Road',
+        address: '107 George Wright Rd, Woolwich, ME 04579',
+        coords: [43.9501, -69.7672],
+        sold: true
+      },
+      {
+        name: '497 Ocean Ave',
+        address: '497 Ocean Ave, West Haven, CT 06516',
+        coords: [41.2545, -72.9461]
+      }

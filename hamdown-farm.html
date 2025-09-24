@@ -1,0 +1,88 @@
+  <p>Hamedown farmhouse built in 1817</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamedown Farm - Lockyer Holdings</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Hamdown Farm project by Lockyer Holdings: property development and investment." />
+  <style>
+    /* Simple lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 80vh; border-radius: 8px; }
+    .lightbox-close {
+      position: absolute; top: 30px; right: 40px; color: #fff; font-size: 2.5rem; cursor: pointer; font-weight: bold;
+      background: none; border: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#how-we-operate">How We Operate</a></li>
+        <li><a href="investment.html">Investment</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle">Menu</button>
+    </nav>
+  </header>
+  <main>
+    <section class="project-detail">
+  <h2>Hamedown Farm</h2>
+      <div class="project-gallery">
+        <img src="./images/gallery/hamedown.jpg" alt="Hamedown Farm Main" class="gallery-img" tabindex="0" style="cursor:pointer">
+        <figure style="margin:0;">
+          <img src="./images/gallery/hamedown 2.png" alt="Historic Hamedown Farm Photo" class="gallery-img" tabindex="0" style="cursor:pointer">
+          <figcaption style="margin-top:8px;text-align:left;font-style:normal;color:#555;">Hamedown farmhouse built in 1817</figcaption>
+        </figure>
+      </div>
+      
+    </section>
+  </main>
+  <footer>
+  <p>&copy; 2025 Lockyer Holdings. All rights reserved.</p>
+  </footer>
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Gallery Image">
+  </div>
+  <script>
+    // Simple lightbox functionality
+    document.querySelectorAll('.gallery-img').forEach(function(img) {
+      img.addEventListener('click', function() {
+        document.getElementById('lightbox-img').src = this.src;
+        document.getElementById('lightbox').classList.add('active');
+      });
+      img.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          document.getElementById('lightbox-img').src = this.src;
+          document.getElementById('lightbox').classList.add('active');
+        }
+      });
+    });
+    document.getElementById('lightbox-close').onclick = function() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.getElementById('lightbox-img').src = '';
+    };
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('active');
+        document.getElementById('lightbox-img').src = '';
+      }
+    });
+  </script>
+</body>
+</html>
